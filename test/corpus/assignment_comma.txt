@@ -1,0 +1,54 @@
+====================================
+Parenthesized assignment before comma
+====================================
+
+int f(int x) { return (x = g(x), x); }
+
+---
+
+(translation_unit
+  (function_definition
+    (primitive_type)
+    (function_declarator
+      (identifier)
+      (parameter_list
+        (parameter_declaration
+          (primitive_type)
+          (identifier))))
+    (compound_statement
+      (return_statement
+        (parenthesized_expression
+          (comma_expression
+            (assignment_expression
+              (identifier)
+              (call_expression
+                (identifier)
+                (argument_list
+                  (identifier))))
+            (identifier)))))))
+
+====================================
+Assignment before comma in loop
+====================================
+
+void f() { for ((i = 0, j = 1); ; ) {} }
+
+---
+
+(translation_unit
+  (function_definition
+    (primitive_type)
+    (function_declarator
+      (identifier)
+      (parameter_list))
+    (compound_statement
+      (for_statement
+        (parenthesized_expression
+          (comma_expression
+            (assignment_expression
+              (identifier)
+              (number_literal))
+            (assignment_expression
+              (identifier)
+              (number_literal))))
+        (compound_statement)))))
