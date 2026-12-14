@@ -9559,7 +9559,7 @@
               "type": "ALIAS",
               "content": {
                 "type": "SYMBOL",
-                "name": "_assignment_expression_lhs"
+                "name": "assignment_expression_lhs"
               },
               "named": true,
               "value": "assignment_expression"
@@ -16499,7 +16499,7 @@
         }
       ]
     },
-    "_assignment_expression_lhs": {
+    "assignment_expression_lhs": {
       "type": "SEQ",
       "members": [
         {
@@ -16604,7 +16604,7 @@
             "type": "ALIAS",
             "content": {
               "type": "SYMBOL",
-              "name": "_assignment_expression_lhs"
+              "name": "assignment_expression_lhs"
             },
             "named": true,
             "value": "assignment_expression"

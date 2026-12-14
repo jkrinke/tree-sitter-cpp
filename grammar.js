@@ -1302,7 +1302,10 @@ module.exports = grammar(C, {
       field('right', choice($.expression, $.initializer_list)),
     )),
 
-    _assignment_expression_lhs: $ => seq(
+    // Keep this rule visible before aliasing it. Hidden rules propagate their
+    // fields to the parent, so looking up the comma right operand can return
+    // the assignment right operand instead.
+    assignment_expression_lhs: $ => seq(
       field('left', $.expression),
       field('operator', choice(...ASSIGNMENT_OPERATORS)),
       field('right', choice($.expression, $.initializer_list)),
@@ -1312,7 +1315,7 @@ module.exports = grammar(C, {
     // e.g. `(x = f(), true)`.  Parsed inside the surrounding parentheses so the
     // assignment is not mistaken for part of the enclosing expression.
     _assignment_comma_expression: $ => seq(
-      field('left', alias($._assignment_expression_lhs, $.assignment_expression)),
+      field('left', alias($.assignment_expression_lhs, $.assignment_expression)),
       ',',
       field('right', choice($.expression, $.comma_expression)),
     ),
@@ -1321,7 +1324,7 @@ module.exports = grammar(C, {
     // and assignment expressions within parentheses.
     parenthesized_expression: ($, original) => choice(
       original,
-      seq('(', alias($._assignment_expression_lhs, $.assignment_expression), ')'),
+      seq('(', alias($.assignment_expression_lhs, $.assignment_expression), ')'),
       seq('(', alias($._assignment_comma_expression, $.comma_expression), ')'),
     ),
 
